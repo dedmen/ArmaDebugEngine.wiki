@@ -74,7 +74,7 @@ Return messages:
 * halt_breakpoint(2) The debugger halted because of a set breakpoint (https://gist.github.com/dedmen/747a8d2eb7c0e2a82b90c60a810a2987)
     * `callstack` Array of callstack scopes
         * `variables` local variables of that scope https://gist.github.com/dedmen/747a8d2eb7c0e2a82b90c60a810a2987#file-bp_cba_currentunit-json-L1326
-        * `type` `class CallStackItemData`/`class CallStackItemSimple` (These strings might be changed later in development)
+        * `type` `class CallStackItemData`/`class CallStackItemSimple` (These strings might be changed later in development) Look below for Callstack Item types.
         * `contentSample` first 100 bytes of the source of the scope's code. (might be removed/changed later in development)
         * `ip` Index of current instruction
         * `lastInstruction` -- not implemented.. oops --
@@ -111,9 +111,41 @@ Return messages:
     * `halt` as above
 * halt_placeholder(7) Well.. placeholder..
 * ContinueExecution(8) We have left the halt state and the game is now executing again.
-* VariableReturn(9) We have left the halt state and the game is now executing again.
+* VariableReturn(9) Answer to getVariable request.
     * `data` Array of variables https://gist.github.com/dedmen/747a8d2eb7c0e2a82b90c60a810a2987#file-bp_cba_currentunit-json-L1326
         * `type` `"void"/...
         * `name` Name of the variable
         * `ns` The namespace enum. (Only if variable was found)
         * `value` if type is array then this is an array of "values". If it's string then just string. If it's code then the **compact**(removes empty newlines) string version of the code.
+
+
+
+
+Callstack Item Types:
+
+* CallStackItemSimple
+    * `fileName` String. Filepath to source file of contained code.
+    * `contentSample` String. First 100 characters of code.
+    * `ip` String. Current Instruction pointer
+    * `lastInstruction` `game_instruction` (See below). Current executing instruction
+* CallStackItemData
+    * `fileName` String. Filepath to source file of contained code.
+    * `contentSample` String. First 100 characters of code.
+    * `ip` String. Current Instruction pointer
+    * `lastInstruction` `game_instruction` (See below). Current executing instruction
+* CallStackItemArrayForEach ([https://community.bistudio.com/wiki/forEach](https://community.bistudio.com/wiki/forEach))
+    * `forEachIndex` Number. Current index the loop is at.
+* CallStackItemApply ([https://community.bistudio.com/wiki/apply](https://community.bistudio.com/wiki/apply))
+* CallStackItemConditionSelect ([https://community.bistudio.com/wiki/apply](https://community.bistudio.com/wiki/apply))
+* CallStackItemForBASIC ([https://community.bistudio.com/wiki/for](https://community.bistudio.com/wiki/for) non-array variant)
+    * `varName` String
+    * `varValue` Number
+    * `to` Number
+    * `step` Number
+
+
+* game_instruction
+    * `type` string
+    * `name` string
+    * `filename` string
+    * `fileOffset` number
