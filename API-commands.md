@@ -121,6 +121,9 @@ Return messages:
 
 
 
+
+===============
+
 Callstack Item Types:
 
 * `CallStackItemSimple`
@@ -147,7 +150,10 @@ Callstack Item Types:
     * `to` Number
     * `step` Number
 
+===============
 
+
+Other Types:
 * game_instruction
     * `type` string
     * `name` string
