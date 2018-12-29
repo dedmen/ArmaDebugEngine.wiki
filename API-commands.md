@@ -26,7 +26,7 @@ Commands:
     * Enables/Disables the "hook". Was a special feature to "disable" the debugger to allow all scripts to run at full speed without the debugger interfering. Currently not used.
 * getVariable(7)
     * `data`
-        * `name` The name of the variable. Might also be a local variable.
+        * `name` ARRAY of Strings. List of variable names to retrieve. Might also be a local variable.
         * `scope` a bitset of scopes to check. 
 ```
 enum class VariableScope { //This is a bitflag
