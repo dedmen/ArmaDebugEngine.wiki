@@ -123,21 +123,25 @@ Return messages:
 
 Callstack Item Types:
 
-* CallStackItemSimple
+* `CallStackItemSimple`
     * `fileName` String. Filepath to source file of contained code.
     * `contentSample` String. First 100 characters of code.
     * `ip` String. Current Instruction pointer
     * `lastInstruction` `game_instruction` (See below). Current executing instruction
-* CallStackItemData
+* `CallStackItemData`
     * `fileName` String. Filepath to source file of contained code.
     * `contentSample` String. First 100 characters of code.
     * `ip` String. Current Instruction pointer
     * `lastInstruction` `game_instruction` (See below). Current executing instruction
-* CallStackItemArrayForEach ([https://community.bistudio.com/wiki/forEach](https://community.bistudio.com/wiki/forEach))
+* `CallStackItemArrayForEach` ([https://community.bistudio.com/wiki/forEach](https://community.bistudio.com/wiki/forEach))
     * `forEachIndex` Number. Current index the loop is at.
-* CallStackItemApply ([https://community.bistudio.com/wiki/apply](https://community.bistudio.com/wiki/apply))
-* CallStackItemConditionSelect ([https://community.bistudio.com/wiki/apply](https://community.bistudio.com/wiki/apply))
-* CallStackItemForBASIC ([https://community.bistudio.com/wiki/for](https://community.bistudio.com/wiki/for) non-array variant)
+* `CallStackItemApply` ([https://community.bistudio.com/wiki/apply](https://community.bistudio.com/wiki/apply))
+    * `forEachIndex` Number. Current index the loop is at.
+* `CallStackItemConditionSelect` ([https://community.bistudio.com/wiki/select](https://community.bistudio.com/wiki/select))
+    * `forEachIndex` Number. Current index the loop is at.
+* `CallStackItemArrayFindCond` ([https://community.bistudio.com/wiki/findIf](https://community.bistudio.com/wiki/findIf))
+    * `forEachIndex` Number. Current index the loop is at.
+* `CallStackItemForBASIC` ([https://community.bistudio.com/wiki/for](https://community.bistudio.com/wiki/for) non-array variant)
     * `varName` String
     * `varValue` Number
     * `to` Number
