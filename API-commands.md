@@ -72,14 +72,14 @@ Return messages:
         * "Alive", HI.engineAlive
         * "EnMouse", HI.enableMouse
 * halt_breakpoint(2) The debugger halted because of a set breakpoint (https://gist.github.com/dedmen/747a8d2eb7c0e2a82b90c60a810a2987)
-    * `callstack` Array of callstack scopes
+    * `callstack` Array of callstack scopes (Optional, if it's not there then consider it empty)
         * `variables` local variables of that scope https://gist.github.com/dedmen/747a8d2eb7c0e2a82b90c60a810a2987#file-bp_cba_currentunit-json-L1326
         * `type` `class CallStackItemData`/`class CallStackItemSimple` (These strings might be changed later in development) Look below for Callstack Item types.halted on. game_instruction type
 * halt_step(3) The debugger halted because you are stepping
-    * `callstack`
+    * `callstack` (Optional, if it's not there then consider it empty)
     * `instruction`
 * halt_error(4) The debugger halted because of a script error
-    * `callstack`
+    * `callstack` (Optional, if it's not there then consider it empty)
     * `instruction`
     * `error` 
         * `fileOffset` as above
@@ -88,14 +88,14 @@ Return messages:
         * `fileName` error file (like in RPT)
         * `content` the full content of the script file
 * halt_scriptAssert(5) The debugger halted because a https://community.bistudio.com/wiki/assert failed
-    * `callstack`
+    * `callstack` (Optional, if it's not there then consider it empty)
     * `instruction`
     * `halt`
         * `fileOffset` as above
         * `filename`
         * `content` the full content of the script file
 * halt_scriptHalt(6) The debugger halted because a https://community.bistudio.com/wiki/halt was executed
-    * `callstack`
+    * `callstack` (Optional, if it's not there then consider it empty)
     * `instruction`
     * `halt` as above
 * halt_placeholder(7) Well.. placeholder..
