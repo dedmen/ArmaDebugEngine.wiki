@@ -13,7 +13,8 @@ struct cmd_base {
         getVariable = 7,
         getCurrentCode = 8, //While in breakState returns full preproced code of last Instructions script file
         getAllScriptCommands = 9,
-        getAvailableVariables = 10
+        getAvailableVariables = 10,
+        haltNow = 11 //Makes debugger break on next possible instruction
     } command;
 }
 
