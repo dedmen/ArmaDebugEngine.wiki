@@ -114,7 +114,8 @@ struct cmd_base {
         ContinueExecution = 8,
         VariableReturn = 9, //returning from getVariable
         AvailableVariablesReturn = 10, //returning from getAvailableVariables
-        BreakpointLog = 11 //Breakpoint action LogCallstack has hit and is transmitting the stack
+        BreakpointLog = 11, //Breakpoint action LogCallstack has hit and is transmitting the stack
+        LogMessage //A log message from the game, for example from echo script command
     } command;
 }
 
@@ -200,6 +201,10 @@ struct cmd_VariableReturn {
         variableScope ns; //The namespace enum. (Only if variable was found) See <variableScope> from client->debugger communication
         stuff value; //if type is array then this is an array of "values". If it's string then just string. If it's code then the compact(removes empty newlines) string version of the code.
     } variable;
+};
+ 
+struct cmd_LogMessage {
+    string message;
 };
 
 
