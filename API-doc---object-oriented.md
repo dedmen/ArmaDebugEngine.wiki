@@ -93,7 +93,7 @@ struct breakpoint_action {
     } type;
 
     [[if type == 1]] string code; //this contains a SQF script that will be executed when the breakpoint is hit.
-    [[if type == 3]] string basePath ; //this contains the path to a file where the log will be written to. The filename will be <basePath><label><hitcount>.json so you should end the basePath with a \.
+    [[if type == 3]] string basePath ; //this contains the path to a file where the log will be written to. The filename will be <basePath><label><hitcount>.json so you should end the basePath with a \. If you set this to "send" it instead sends a BreakpointLog event with the callstack attached.
 };
 ```
 
@@ -114,6 +114,7 @@ struct cmd_base {
         ContinueExecution = 8,
         VariableReturn = 9, //returning from getVariable
         AvailableVariablesReturn = 10, //returning from getAvailableVariables
+        BreakpointLog = 11 //Breakpoint action LogCallstack has hit and is transmitting the stack
     } command;
 }
 
